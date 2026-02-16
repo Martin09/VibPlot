@@ -1,17 +1,24 @@
-[tool.poetry]
+[project]
 name = "vibplot"
-version = "0.1.0"
-description = ""
-authors = ["Martin Friedl"]
+version = "0.1.1"
+description = "A tool for generating interactive 2D vibrational frequency spectrograms from XL2 Analyzer data"
 readme = "README.md"
+authors = [{ name = "Martin Friedl" }]
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.0.3",
+    "numpy>=1.25.0",
+    "plotly>=5.15.0",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-pandas = "^2.0.3"
-numpy = "^1.25.0"
-plotly = "^5.15.0"
+[project.urls]
+Repository = "https://github.com/Martin09/VibPlot"
 
+[tool.uv]
+package = false
 
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.0.0",
+]

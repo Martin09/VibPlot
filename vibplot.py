@@ -66,7 +66,7 @@ def run_analysis(vib_files: list[str]) -> None:  # Note we now take a list of fi
             continue
 
         # Read in the data file and wrestle it into a workable format
-        df = pd.read_csv(vib_file, skiprows=28, delim_whitespace=True, dtype=str)
+        df = pd.read_csv(vib_file, skiprows=28, sep=r'\s+', engine='python', dtype=str)
         df = df.iloc[1:-4]
         df['Timer'] = df['Timer'].apply(string_to_timedelta)
         df['Time'] = df.apply(to_datetime, axis=1)

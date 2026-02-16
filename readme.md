@@ -42,17 +42,19 @@ VibPlot requires the following Python packages:
 - `tkinter`
 - `pyinstaller` (for creating binaries)
 
-### Installation with Poetry
+### Installation with uv
 
-To use Poetry for dependency installation, navigate to the directory of the cloned repository and execute:
+To use [uv](https://docs.astral.sh/uv/) for dependency installation, navigate to the directory of the cloned repository and execute:
 
-```poetry install```
+```uv sync```
 
-This command creates a virtual environment and installs all dependencies specified in the `pyproject.toml` file.
+This command creates a virtual environment and installs all dependencies specified in the `pyproject.toml` file. You can then run the application with:
+
+```uv run vibplot.py```
 
 ### Installation with pip
 
-Alternatively, you can use pip to install the necessary dependencies:
+Alternatively, you can use pip to install the necessary dependencies from `requirements.txt` (generated from the uv lockfile):
 
 ```pip install -r requirements.txt```
 
@@ -62,11 +64,11 @@ Alternatively, you can use pip to install the necessary dependencies:
 
 Run either:
 
-```pyinstaller vibplot_onedir.spec --noconfirm```
+```uv run pyinstaller vibplot_onedir.spec --noconfirm```
 
 or
 
-```pyinstaller vibplot_onefile.spec --noconfirm```
+```uv run pyinstaller vibplot_onefile.spec --noconfirm```
 
 which will create executable binaries in the `dist/` directory. The "onefile" version will create a single compressed exe file but is a bit slower at runtime due to unpacking. On the other hand, the "onedir" version outputs a folder without compression which is however faster at runtime.
 
